@@ -1,0 +1,10 @@
+﻿# Thư mục biên dịch của NetBeans / Ant
+/build/
+/dist/
+
+# Cấu hình cá nhân trên từng máy của NetBeans
+/nbproject/private/
+
+# File hệ điều hành
+.DS_Store
+Thumbs.db
