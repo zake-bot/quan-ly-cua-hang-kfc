@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Máy chủ: 127.0.0.1
--- Thời gian đã tạo: Th12 10, 2026 lúc 02:37 AM
+-- Thời gian đã tạo: Th12 17, 2026 lúc 08:00 AM
 -- Phiên bản máy phục vụ: 10.4.32-MariaDB
 -- Phiên bản PHP: 8.0.30
 
@@ -150,17 +150,31 @@ INSERT INTO `danh_muc` (`TenDM`) VALUES
 CREATE TABLE `hoa_don` (
   `MaHD` int(11) NOT NULL,
   `NgayLap` datetime NOT NULL DEFAULT current_timestamp(),
-  `TongTien` decimal(14,2) NOT NULL DEFAULT 0.00
+  `TongTien` decimal(14,2) NOT NULL DEFAULT 0.00,
+  `PhuongThuc` varchar(30) NOT NULL DEFAULT 'TIEN_MAT',
+  `MaKH` int(11) DEFAULT NULL,
+  `HinhThuc` varchar(20) NOT NULL DEFAULT 'TAI_CHO',
+  `TrangThai` varchar(30) NOT NULL DEFAULT 'CHO_CHE_BIEN',
+  `TrangThaiTT` varchar(30) NOT NULL DEFAULT 'CHUA_THANH_TOAN',
+  `TienNhan` decimal(14,2) DEFAULT NULL,
+  `TienThua` decimal(14,2) DEFAULT NULL,
+  `MaGiaoDich` varchar(100) DEFAULT NULL,
+  `NgayThanhToan` datetime DEFAULT NULL,
+  `NguoiThu` varchar(80) DEFAULT NULL,
+  `LyDoHuy` varchar(255) DEFAULT NULL,
+  `NgayHuy` datetime DEFAULT NULL,
+  `NguoiHuy` varchar(80) DEFAULT NULL,
+  `HoanKho` tinyint(1) NOT NULL DEFAULT 0
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Đang đổ dữ liệu cho bảng `hoa_don`
 --
 
-INSERT INTO `hoa_don` (`MaHD`, `NgayLap`, `TongTien`) VALUES
-(1, '2026-11-08 11:17:16', 25000.00),
-(2, '2026-11-12 10:23:20', 128000.00),
-(4, '2026-11-19 13:42:32', 214000.00);
+INSERT INTO `hoa_don` (`MaHD`, `NgayLap`, `TongTien`, `PhuongThuc`, `MaKH`, `HinhThuc`, `TrangThai`, `TrangThaiTT`, `TienNhan`, `TienThua`, `MaGiaoDich`, `NgayThanhToan`, `NguoiThu`, `LyDoHuy`, `NgayHuy`, `NguoiHuy`, `HoanKho`) VALUES
+(1, '2026-11-08 11:17:16', 25000.00, 'TIEN_MAT', NULL, 'TAI_CHO', 'CHO_CHE_BIEN', 'CHUA_THANH_TOAN', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0),
+(2, '2026-11-12 10:23:20', 128000.00, 'TIEN_MAT', NULL, 'TAI_CHO', 'CHO_CHE_BIEN', 'CHUA_THANH_TOAN', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0),
+(4, '2026-11-19 13:42:32', 214000.00, 'TIEN_MAT', NULL, 'TAI_CHO', 'CHO_CHE_BIEN', 'CHUA_THANH_TOAN', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0);
 
 -- --------------------------------------------------------
 
@@ -215,24 +229,26 @@ CREATE TABLE `monan` (
   `TenMon` varchar(100) NOT NULL,
   `Gia` decimal(12,2) NOT NULL,
   `TrangThai` tinyint(1) NOT NULL DEFAULT 1,
-  `ChoPhepBan` tinyint(1) NOT NULL DEFAULT 1
+  `ChoPhepBan` tinyint(1) NOT NULL DEFAULT 1,
+  `DanhMuc` varchar(80) DEFAULT NULL,
+  `HinhAnh` varchar(255) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Đang đổ dữ liệu cho bảng `monan`
 --
 
-INSERT INTO `monan` (`MaMon`, `TenMon`, `Gia`, `TrangThai`, `ChoPhepBan`) VALUES
-('M001', 'Gà rán truyền thống', 35000.00, 1, 1),
-('M002', 'Gà giòn cay', 39000.00, 1, 1),
-('M003', 'Burger Zinger', 55000.00, 0, 0),
-('M004', 'Burger tôm', 49000.00, 1, 1),
-('M005', 'Khoai tây chiên', 25000.00, 1, 1),
-('M006', 'Pepsi', 15000.00, 1, 1),
-('M007', 'Combo gà 2 miếng', 89000.00, 1, 1),
-('M008', 'Combo gia đình', 199000.00, 1, 1),
-('M009', 'Kem Sundae', 22000.00, 1, 1),
-('M010', 'Gà sốt BBQ', 45000.00, 1, 1);
+INSERT INTO `monan` (`MaMon`, `TenMon`, `Gia`, `TrangThai`, `ChoPhepBan`, `DanhMuc`, `HinhAnh`) VALUES
+('M001', 'Gà rán truyền thống', 35000.00, 1, 1, NULL, NULL),
+('M002', 'Gà giòn cay', 39000.00, 1, 1, NULL, NULL),
+('M003', 'Burger Zinger', 55000.00, 0, 0, NULL, NULL),
+('M004', 'Burger tôm', 49000.00, 1, 1, NULL, NULL),
+('M005', 'Khoai tây chiên', 25000.00, 1, 1, NULL, NULL),
+('M006', 'Pepsi', 15000.00, 1, 1, NULL, NULL),
+('M007', 'Combo gà 2 miếng', 89000.00, 1, 1, NULL, NULL),
+('M008', 'Combo gia đình', 199000.00, 1, 1, NULL, NULL),
+('M009', 'Kem Sundae', 22000.00, 1, 1, NULL, NULL),
+('M010', 'Gà sốt BBQ', 45000.00, 1, 1, NULL, NULL);
 
 -- --------------------------------------------------------
 
@@ -270,24 +286,44 @@ CREATE TABLE `ql_kho` (
   `MaNL` varchar(20) NOT NULL,
   `TenNL` varchar(100) NOT NULL,
   `DonVi` varchar(20) NOT NULL,
-  `SoLuongTon` decimal(14,3) NOT NULL DEFAULT 0.000
+  `SoLuongTon` decimal(14,3) NOT NULL DEFAULT 0.000,
+  `TonToiThieu` decimal(14,3) NOT NULL DEFAULT 5.000
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Đang đổ dữ liệu cho bảng `ql_kho`
 --
 
-INSERT INTO `ql_kho` (`MaNL`, `TenNL`, `DonVi`, `SoLuongTon`) VALUES
-('NL001', 'Ga mieng', 'mieng', 93.000),
-('NL002', 'Bot chien', 'kg', 14.430),
-('NL003', 'Dau chien', 'lit', 24.735),
-('NL004', 'Banh burger', 'cai', 59.000),
-('NL005', 'Nhan tom', 'kg', 11.850),
-('NL006', 'Khoai tay', 'kg', 29.600),
-('NL007', 'Pepsi', 'lon', 99.000),
-('NL008', 'Kem', 'kg', 15.000),
-('NL009', 'Sot BBQ', 'kg', 5.000),
-('NL010', 'Rau an kem', 'kg', 5.950);
+INSERT INTO `ql_kho` (`MaNL`, `TenNL`, `DonVi`, `SoLuongTon`, `TonToiThieu`) VALUES
+('NL001', 'Ga mieng', 'mieng', 93.000, 5.000),
+('NL002', 'Bot chien', 'kg', 14.430, 5.000),
+('NL003', 'Dau chien', 'lit', 24.735, 5.000),
+('NL004', 'Banh burger', 'cai', 59.000, 5.000),
+('NL005', 'Nhan tom', 'kg', 11.850, 5.000),
+('NL006', 'Khoai tay', 'kg', 29.600, 5.000),
+('NL007', 'Pepsi', 'lon', 99.000, 5.000),
+('NL008', 'Kem', 'kg', 15.000, 5.000),
+('NL009', 'Sot BBQ', 'kg', 5.000, 5.000),
+('NL010', 'Rau an kem', 'kg', 5.950, 5.000);
+
+--
+-- Bẫy `ql_kho`
+--
+DELIMITER $$
+CREATE TRIGGER `trg_ql_kho_lich_su` AFTER UPDATE ON `ql_kho` FOR EACH ROW BEGIN
+    IF OLD.SoLuongTon <> NEW.SoLuongTon THEN
+        INSERT INTO `lich_su_kho`(`MaNL`, `Truoc`, `Sau`, `NguoiThucHien`, `LyDo`)
+        VALUES (
+            NEW.MaNL,
+            OLD.SoLuongTon,
+            NEW.SoLuongTon,
+            COALESCE(@kfc_actor, CURRENT_USER()),
+            COALESCE(@kfc_reason, 'Cập nhật kho')
+        );
+    END IF;
+END
+$$
+DELIMITER ;
 
 -- --------------------------------------------------------
 
@@ -297,16 +333,21 @@ INSERT INTO `ql_kho` (`MaNL`, `TenNL`, `DonVi`, `SoLuongTon`) VALUES
 
 CREATE TABLE `user` (
   `hoten` varchar(50) NOT NULL,
-  `mk` varchar(255) NOT NULL
+  `mk` varchar(255) NOT NULL,
+  `TenNV` varchar(100) DEFAULT NULL,
+  `SDT` varchar(15) DEFAULT NULL,
+  `VaiTro` varchar(20) NOT NULL DEFAULT 'THU_NGAN',
+  `HoatDong` tinyint(1) NOT NULL DEFAULT 1
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Đang đổ dữ liệu cho bảng `user`
 --
 
-INSERT INTO `user` (`hoten`, `mk`) VALUES
-('Dang', 'pbkdf2$180000$1e0go5Rc3xTK0xarHarisA==$aNdlH9zAGFsCXkkNyv93gyr/lSYRuFu/Y1rJy9XyVcQ='),
-('Huy', 'pbkdf2$180000$ptuC40lIqReA9GXWaujs4g==$RReRg+j2ci1znNKyoQIhGUgfBJ6pNGj4ibXB2t3nPB4=');
+INSERT INTO `user` (`hoten`, `mk`, `TenNV`, `SDT`, `VaiTro`, `HoatDong`) VALUES
+('admin', 'pbkdf2$600000$IgSX6d1Q4azLHCUmVhdyvQ==$OESYirln+dxfkAcJZhbOb0zpqbAYMHiBYmJPzNXnqcE=', 'Quản trị viên', NULL, 'ADMIN', 1),
+('Dang', 'pbkdf2$180000$1e0go5Rc3xTK0xarHarisA==$aNdlH9zAGFsCXkkNyv93gyr/lSYRuFu/Y1rJy9XyVcQ=', NULL, NULL, 'THU_NGAN', 1),
+('Huy', 'pbkdf2$180000$ptuC40lIqReA9GXWaujs4g==$RReRg+j2ci1znNKyoQIhGUgfBJ6pNGj4ibXB2t3nPB4=', NULL, NULL, 'THU_NGAN', 1);
 
 --
 -- Chỉ mục cho các bảng đã đổ
